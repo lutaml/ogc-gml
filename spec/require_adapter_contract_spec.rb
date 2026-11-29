@@ -20,7 +20,11 @@ RSpec.describe "the require-time adapter contract" do
       require "ogc/gml"
       puts Lutaml::Model::Config.xml_adapter_type
     RUBY
-    result = IO.popen(["bundle", "exec", "ruby", "-e", probe], &:read)
-    expect(result.strip).to eq("moxml")
+    # The parent process already carries the bundle's resolved load
+    # path; the child reuses it directly (CI rake environments have no
+    # `bundle` binary on PATH, and the check runs on Windows too).
+    args = $LOAD_PATH.map { |path| "-I#{path}" }
+    result = IO.popen([RbConfig.ruby, *args, "-e", probe], &:read)
+    expect(result.strip.lines.last.to_s.strip).to eq("moxml")
   end
 end
