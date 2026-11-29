@@ -2,10 +2,6 @@
 
 require "lutaml/model"
 
-Lutaml::Model::Config.configure do |config|
-  config.xml_adapter_type = :leptris
-end
-
 require_relative "gml/version"
 
 module Ogc
