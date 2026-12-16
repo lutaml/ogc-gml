@@ -34,6 +34,6 @@ Gem::Specification.new do |spec|
   # 0.8.20 is the first release with source-namespace-preserving XML
   # serialization, which the round-trip specs rely on.
   spec.add_dependency "lutaml", "~> 0.12.0"
-  spec.add_dependency "moxml", "~> 0.6"
+  spec.add_dependency "moxml", "~> 0.6.55"
   spec.metadata["rubygems_mfa_required"] = "true"
 end
