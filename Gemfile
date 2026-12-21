@@ -6,6 +6,10 @@ source "https://rubygems.org"
 gemspec
 
 gem "canon"
+# lutaml serializes fixtures that carry prolog comments/PIs through the
+# nokogiri engine (the default leptris engine cannot emit them), and
+# moxml does not depend on nokogiri.
+gem "nokogiri"
 gem "rake"
 gem "rspec"
 gem "rubocop"
