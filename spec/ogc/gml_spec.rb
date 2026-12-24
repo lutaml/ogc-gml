@@ -7,7 +7,7 @@ RSpec.describe Ogc::Gml do
 
   # Requiring the gem must leave the host's engine choice alone:
   # Lutaml::Model::Config.configure at require time switched every
-  # lutaml-model consumer in the process onto this gem's lane, and the
+  # lutaml consumer in the process onto this gem's lane, and the
   # host's serialization followed (metanorma-standoc's UnitsML → MathML
   # round-trip lost its MathML namespace declarations under the 1.2.4
   # lane, lutaml/ogc-gml#35 — the same defect metanorma#760 fixed for
